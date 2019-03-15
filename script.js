@@ -55,6 +55,7 @@ async function main() {
   let canvas = document.getElementById('moon');
   let ctx = canvas.getContext('2d');
   let text = document.getElementById('text');
+  let save = document.getElementById('save'); 
   text.focus();
 
   function render() {
@@ -63,10 +64,14 @@ async function main() {
     ctx.drawImage(img, 0, 0, size.width, size.height);
     drawMoonText(ctx, text.value.toUpperCase(), size);
   }
+  
+  save.addEventListener('click', () => {
+    const url = 
+  })
 
   window.addEventListener('resize', render);
   text.addEventListener('input', render);
-  window.addEventListener('click', () => {
+  canvas.addEventListener('click', () => {
     text.focus();
   });
   render();

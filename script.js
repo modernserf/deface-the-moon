@@ -1,5 +1,13 @@
-/* If you're feeling fancy you can add interactivity 
-    to your site with Javascript */
+const src = "https://cdn.glitch.com/22a883dc-a45d-4257-b44c-a43b6b8cabe9%2Fmoon%20blank.png?1552656921474"
+      
+const domReady = new Promise((resolve) => document.addEventListener('DOMContentLoaded'))
 
-// prints "hi" in the browser's dev tools console
-console.log('hi');
+async function loadImage (src) {
+  new Image(0,0)
+}
+      
+async function main () {
+
+}
+
+main()

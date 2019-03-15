@@ -38,15 +38,15 @@ function matchAspectRatio(window, img) {
 }
 
 function drawMoonText(ctx, text, size) {
-  ctx.save()
-  ctx.font = `${size.height * 0.09}px "Marker Felt", "Comic Sans MS"`
+  ctx.save();
+  ctx.font = `${size.height * 0.09}px "Marker Felt", "Comic Sans MS"`;
   ctx.translate(size.width * 0.41, size.height * 0.4);
-  ctx.rotate(-0.45)
-  ctx.fillStyle = '#FFFFFF33'
+  ctx.rotate(-0.45);
+  ctx.fillStyle = '#FFFFFF33';
   ctx.fillText(text, -2, 2);
-  ctx.fillStyle = '#00003399'
+  ctx.fillStyle = '#00003399';
   ctx.fillText(text, 0, 0);
-  ctx.restore()
+  ctx.restore();
 }
 
 async function main() {
@@ -54,17 +54,21 @@ async function main() {
   let img = await loadImage(src);
   let canvas = document.getElementById('moon');
   let ctx = canvas.getContext('2d');
-
-  let text = 'CHA';
+  let text = document.getElementById('text');
+  text.focus();
 
   function render() {
     const size = matchAspectRatio(window, img);
     Object.assign(canvas, size);
     ctx.drawImage(img, 0, 0, size.width, size.height);
-    drawMoonText(ctx, text, size)
+    drawMoonText(ctx, text.value.toUpperCase(), size);
   }
 
   window.addEventListener('resize', render);
+  text.addEventListener('input', render);
+  window.addEventListener('click', () => {
+    text.focus();
+  });
   render();
 }
 

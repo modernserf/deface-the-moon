@@ -29,6 +29,21 @@ canvas {
   display: block;
 }
 
-input {
-    
+#text {
+  position: absolute;
+  opacity: 0;
+}
+
+#save {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  margin: 4em;
+  font-siz
+  appearance: none;
+  background-color: white;
+  border: 4px solid #003;
+  border-radius: 0.8em;
+  padding: 0.25em 0.5em 0.3em;
+  font-weight: bold;
 }

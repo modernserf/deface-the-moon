@@ -13,6 +13,7 @@ async function loadImage(src) {
     img.onload = resolve;
     img.onerror = reject;
   });
+  img.setAttribute('crossOrigin', 'anonymous');
   img.src = src;
   await loading;
   img.width = img.naturalWidth;
@@ -49,6 +50,8 @@ function drawMoonText(ctx, text, size) {
   ctx.restore();
 }
 
+function save
+
 async function main() {
   let document = await domReady;
   let img = await loadImage(src);
@@ -66,7 +69,8 @@ async function main() {
   }
   
   save.addEventListener('click', () => {
-    const url = 
+    const blob = canvas.toDataURL('image/jpeg');
+    window.open(url, '_blank');
   })
 
   window.addEventListener('resize', render);

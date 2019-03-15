@@ -50,7 +50,13 @@ function drawMoonText(ctx, text, size) {
   ctx.restore();
 }
 
-function save
+// chrome doesn't allow you to _directly_ access data URIs anymore, but this seems to work?
+function openInNewTab(dataURI) {
+  let tab = window.open();
+  tab.document.open();
+  tab.document.write(`<img src='${dataURI}' />`);
+  tab.document.close();
+}
 
 async function main() {
   let document = await domReady;
@@ -58,20 +64,20 @@ async function main() {
   let canvas = document.getElementById('moon');
   let ctx = canvas.getContext('2d');
   let text = document.getElementById('text');
-  let save = document.getElementById('save'); 
+  let save = document.getElementById('save');
   text.focus();
 
   function render() {
     const size = matchAspectRatio(window, img);
     Object.assign(canvas, size);
     ctx.drawImage(img, 0, 0, size.width, size.height);
-    drawMoonText(ctx, text.value.toUpperCase(), size);
+    drawMoonText(ctx, text.value.toUpperCase().slice(0,3), size);
   }
-  
+
   save.addEventListener('click', () => {
-    const blob = canvas.toDataURL('image/jpeg');
-    window.open(url, '_blank');
-  })
+    const dataURI = canvas.toDataURL('image/jpeg');
+    openInNewTab(dataURI);
+  });
 
   window.addEventListener('resize', render);
   text.addEventListener('input', render);

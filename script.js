@@ -39,8 +39,13 @@ function matchAspectRatio(window, img) {
 
 function drawMoonText(ctx, text, size) {
   ctx.save()
-  ctx.font = `${size}px "Comic Sans MS"`
-  ctx.fillText(text, size.width * 0.4, 50);
+  ctx.font = `${size.height * 0.09}px "Marker Felt", "Comic Sans MS"`
+  ctx.translate(size.width * 0.41, size.height * 0.4);
+  ctx.rotate(-0.45)
+  ctx.fillStyle = '#FFFFFF33'
+  ctx.fillText(text, -2, 2);
+  ctx.fillStyle = '#00003399'
+  ctx.fillText(text, 0, 0);
   ctx.restore()
 }
 

@@ -58,6 +58,14 @@ function openInNewTab(dataURI) {
   tab.document.close();
 }
 
+function inIframe () {
+  try {
+    return window.self !== window.top;
+  } catch (e) {
+    return true;
+  }
+}
+
 async function main() {
   let document = await domReady;
   let img = await loadImage(src);
@@ -65,7 +73,10 @@ async function main() {
   let ctx = canvas.getContext('2d');
   let text = document.getElementById('text');
   let save = document.getElementById('save');
-  text.focus();
+  
+  if (!inIframe()) {
+    text.focus();
+  }
 
   function render() {
     const size = matchAspectRatio(window, img);

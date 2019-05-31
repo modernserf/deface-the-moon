@@ -40,7 +40,8 @@ canvas {
   bottom: 0;
   width: 100%;
   display: flex;
-  padding: 3em;
+  align-items: center;
+  padding: 1em 3em;
   background-color: rgba(0,0,0,0.3);
   
 }
@@ -59,6 +60,6 @@ canvas {
   color: #ccf;
   border: none;
   border-radius: 1em;
-  padding: 0 1em;
+  padding: 0.5em 1em;
   font-weight: bold;
 }
